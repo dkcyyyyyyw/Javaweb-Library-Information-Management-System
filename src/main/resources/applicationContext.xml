@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context.xsd">
+    <!-- 使用了 Spring 的 XML 配置来定义和管理 Bean -->
+    <!-- 包扫描，自动发现@Repository等注解 -->
+    <context:component-scan base-package="com.example.kechengsheji"/>
+
+    <!-- 配置数据源 -->
+    <bean id="dataSource" class="org.apache.commons.dbcp2.BasicDataSource">
+        <property name="driverClassName" value="com.mysql.cj.jdbc.Driver"/>
+        <property name="url" value="jdbc:mysql://localhost:3306/book_management?serverTimezone=Asia/Shanghai"/>
+        <property name="username" value="root"/>
+        <property name="password" value="123456"/>
+    </bean>
+</beans>
+
+<!--
+1、<context:component-scan> 标签：启用 Spring 的组件扫描功能，Spring 会自动扫描
+com.example.kechengsheji 包及其子包，将带有 @Repository、@Service、
+@Controller 和 @Component 注解的类注册为 Spring Bean。
+2、<bean> 标签：手动定义一个名为 dataSource 的 Bean，
+其类型为 org.apache.commons.dbcp2.BasicDataSource，并设置了数据库连接的相关属性。-->
